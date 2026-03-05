@@ -1,0 +1,16 @@
+[project]
+name = "bss-billing-test-tool"
+version = "0.1.0"
+description = "BSS 出账业务功能测试与压测工具"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+bss-tester = "bss_test_tool.runner:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["bss_test_tool*"]

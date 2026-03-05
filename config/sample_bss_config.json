@@ -1,0 +1,51 @@
+{
+  "base_url": "http://localhost:8000",
+  "cases": [
+    {
+      "name": "create_bill",
+      "method": "POST",
+      "path": "/api/v1/bills/create",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Channel": "online"
+      },
+      "json_body": {
+        "customer_id": "C1001",
+        "account_no": "A1001",
+        "billing_cycle": "2026-01",
+        "amount": 128.5,
+        "currency": "CNY"
+      },
+      "expect": {
+        "status_code": 200,
+        "body_contains": {
+          "code": "0000",
+          "message": "success"
+        }
+      }
+    },
+    {
+      "name": "query_bill",
+      "method": "GET",
+      "path": "/api/v1/bills/query",
+      "params": {
+        "account_no": "A1001",
+        "billing_cycle": "2026-01"
+      },
+      "expect": {
+        "status_code": 200,
+        "body_contains": {
+          "code": "0000"
+        }
+      }
+    }
+  ],
+  "load_profiles": [
+    {
+      "case_name": "create_bill",
+      "users": 20,
+      "duration_seconds": 30,
+      "ramp_up_seconds": 10
+    }
+  ]
+}
